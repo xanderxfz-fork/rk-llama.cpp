@@ -12,6 +12,13 @@ The primary motivation is to leverage the NPU as a powerful accelerator. This ap
 
 Currently, the backend is optimized and tested for the **RK3588** SoC. Support for other Rockchip SoCs can be added by updating the configuration file.
 
+## Kernel requirements
+
+The backend needs the vendor Rockchip `rknpu` driver. A Rockchip BSP kernel (6.1) already ships it.
+On a mainline kernel (6.18+) install it with [docs/rknpu-mainline.md](../../../docs/rknpu-mainline.md).
+The in-tree `rocket` driver is a different stack and cannot run this backend. Validated on the
+NanoPi R6S with kernel `6.18.60-current-rockchip64`.
+
 ## Quick start
 
 1. Clone the repository

@@ -6,12 +6,15 @@ RK3588(S) boards (Orange Pi 5 / 5 Pro, Radxa Rock 5, etc.). The Dockerfile is
 
 ## Requirements (host)
 
-- An RK3588(S) board on a **Rockchip BSP / vendor kernel** (e.g. Armbian `*-vendor-rk35xx`, kernel 6.1).
-  The mainline kernel does **not** expose the `rknpu` driver that the userspace runtime binds to.
+- An RK3588(S) board with the vendor `rknpu` driver. Either a **Rockchip BSP / vendor kernel**
+  (e.g. Armbian `*-vendor-rk35xx`, kernel 6.1), or a **mainline kernel 6.18+** with the out-of-tree
+  `rknpu` DKMS module. For the mainline path see [rknpu-mainline.md](rknpu-mainline.md).
+- The in-tree `rocket` accel driver cannot serve this backend. The mainline setup blacklists it.
 - RKNPU kernel driver **≥ 0.9.6** (check: `cat /sys/kernel/debug/rknpu/version`).
-- The NPU exposed as a DRM render node plus the dma-heap devices. On most boards the NPU is
-  `/dev/dri/renderD129` and the GPU is `renderD128`, **but the numbering is not stable across boots /
-  kernels** — map the whole `/dev/dri` directory rather than a fixed node.
+- The NPU is exposed as a DRM render node plus the dma-heap devices. The vendor NPU and the GPU
+  (panthor) both get render nodes, and the numbering changes with driver load order and kernel
+  version (on the NanoPi R6S the NPU was `renderD128` and panthor `renderD129`). Map the whole
+  `/dev/dri` directory rather than a fixed node.
 
 The container bundles the matching `librknnrt.so` (vendored in the repo), so the host does not need it.
 
